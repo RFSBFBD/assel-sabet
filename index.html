@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>السجل التجاري الإلكتروني</title>
+    
+    <!-- Google Fonts - Arabic -->
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        * {
+            font-family: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif;
+        }
+
+        html, body {
+            background-color: #F6F7FB;
+        }
+
+        body {
+            color: #1F2937;
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #F6F7FB;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #2E214F;
+            border-radius: 10px;
+        }
+
+        /* Fade-in animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        .card-shadow {
+            box-shadow: 0 4px 12px rgba(46, 33, 79, 0.08);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            box-shadow: 0 8px 20px rgba(46, 33, 79, 0.12);
+            transform: translateY(-2px);
+        }
+
+        /* Status badge pulse */
+        @keyframes pulse-soft {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.8;
+            }
+        }
+
+        .badge-active {
+            animation: pulse-soft 3s ease-in-out infinite;
+        }
+
+        /* Navbar sticky */
+        .navbar-sticky {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        /* Section title style */
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1F2937;
+            margin-bottom: 24px;
+            border-right: 4px solid #2E214F;
+            padding-right: 12px;
+        }
+
+        /* Detail row styling */
+        .detail-row {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 16px 0;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-size: 13px;
+            color: #6B7280;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .detail-value {
+            font-size: 15px;
+            color: #1F2937;
+            font-weight: 600;
+        }
+
+        /* Activity card */
+        .activity-card {
+            background-color: #F3EEF8;
+            border: 1px solid #E5E7EB;
+            border-radius: 16px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .activity-card:hover {
+            background-color: #EDE4F0;
+            box-shadow: 0 4px 12px rgba(46, 33, 79, 0.1);
+        }
+
+        /* Verification tag */
+        .verification-tag {
+            display: inline-block;
+            background-color: #F3EEF8;
+            color: #2E214F;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            border: 1px solid #D8C9E8;
+        }
+
+        /* QR placeholder */
+        .qr-placeholder {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, #F3EEF8 0%, #E8DDF5 100%);
+            border: 2px dashed #2E214F;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: #2E214F;
+            margin: 0 auto;
+        }
+
+        /* Menu toggle animation */
+        .menu-toggle {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .menu-toggle:hover {
+            opacity: 0.7;
+        }
+
+        /* Hamburger animation */
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2.5px;
+            background-color: #2E214F;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        /* Info icon */
+        .info-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            background-color: #2E214F;
+            color: white;
+            border-radius: 50%;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Responsive spacing */
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 20px;
+            }
+
+            .detail-label {
+                font-size: 12px;
+            }
+
+            .detail-value {
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section-title {
+                font-size: 18px;
+                margin-bottom: 16px;
+            }
+
+            .detail-row {
+                padding: 12px 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Sticky Navbar -->
+    <nav class="navbar-sticky bg-white border-b border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex items-center justify-between h-16">
+                <!-- Hamburger Menu -->
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <!-- Title -->
+                <div class="flex-1 text-center">
+                    <h1 class="text-lg sm:text-xl font-bold text-gray-900">السجل التجاري الإلكتروني</h1>
+                </div>
+
+                <!-- Logo Placeholder -->
+                <div class="w-10 h-10 bg-gray-900 rounded-lg flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
+                    وزارة
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Hero Section -->
+        <section class="fade-in mb-8">
+            <div class="mb-6">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">بيانات السجل التجاري</h2>
+            </div>
+
+            <!-- Info Card -->
+            <div class="bg-white rounded-2xl p-6 card-shadow fade-in" style="animation-delay: 0.1s;">
+                <div class="flex items-start gap-3">
+                    <div class="info-icon">ⓘ</div>
+                    <p class="text-gray-700 text-sm sm:text-base leading-relaxed">
+                        يمكنك من خلال هذه الصفحة الاطلاع على بيانات السجل التجاري والتحقق من حالة المنشأة والأنشطة المرتبطة بها.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Commercial Record Main Card -->
+        <section class="fade-in mb-8" style="animation-delay: 0.2s;">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 card-shadow card-hover">
+                <!-- Header with Company Name and Status -->
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8 pb-6 border-b border-gray-200">
+                    <div class="flex-1">
+                        <h3 class="text-xl sm:text-2xl font-bold text-gray-900 mb-1">
+                            مؤسسة  أصيل و ثابت للاتصالات
+                        </h3>
+                        <p class="text-sm text-gray-500">مؤسسة فردية</p>
+                    </div>
+                    <div class="badge-active">
+                        <span class="inline-block bg-green-500 text-white px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap">
+                            ✓ نشط
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Details Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                    <!-- Detail Items -->
+                    <div>
+                        <div class="detail-label">نوع المنشأة</div>
+                        <div class="detail-value">مؤسسة فردية</div>
+                    </div>
+
+                    <div>
+                        <div class="detail-label">رقم السجل التجاري</div>
+                        <div class="detail-value">104666990214</div>
+                    </div>
+
+                    <div>
+                        <div class="detail-label">رقم المنشأة</div>
+                        <div class="detail-value">2406022910</div>
+                    </div>
+
+                    <div>
+                        <div class="detail-label">حالة السجل</div>
+                        <div class="detail-value text-green-600 font-bold">نشط</div>
+                    </div>
+
+                    <div>
+                        <div class="detail-label">رأس المال</div>
+                        <div class="detail-value">100,000 ريال سعودي</div>
+                    </div>
+
+                    <div>
+                        <div class="detail-label">الجنسية</div>
+                        <div class="detail-value">سعودي</div>
+                    </div>
+
+                    <div>
+                        <div class="detail-label">المدينة</div>
+                        <div class="detail-value">المدينة المنورة</div>
+                    </div>
+
+                    <div>
+                        <div class="detail-label">الحي</div>
+                        <div class="detail-value">حي المصانع</div>
+                    </div>
+
+                    <div>
+                        <div class="detail-label">نوع النشاط</div>
+                        <div class="detail-value">الاتصالات</div>
+                    </div>
+
+                    <div>
+                        <div class="detail-label">تاريخ الإصدار</div>
+                        <div class="detail-value">14/06/1446 هـ</div>
+                    </div>
+
+                    <div>
+                        <div class="detail-label">تاريخ الانتهاء</div>
+                        <div class="detail-value">29/10/1446 هـ</div>
+                    </div>
+
+                    <div>
+                        <div class="detail-label">رقم الهوية</div>
+                        <div class="detail-value">104666990214</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Commercial Activities Section -->
+        <section class="fade-in mb-8" style="animation-delay: 0.3s;">
+            <h2 class="section-title">قائمة أنشطة السجل التجاري</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Activity 1 -->
+                <div class="activity-card fade-in" style="animation-delay: 0.35s;">
+                    <div class="mb-4">
+                        <div class="detail-label mb-2">النشاط</div>
+                        <div class="text-base font-semibold text-gray-900">خدمات الاتصالات وتقنية المعلومات</div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="detail-label mb-2">رقم النشاط</div>
+                        <div class="text-base font-semibold text-gray-900">612000</div>
+                    </div>
+                    <div>
+                        <div class="detail-label mb-2">الوصف</div>
+                        <div class="text-sm text-gray-700 leading-relaxed">
+                            تقديم خدمات الاتصالات والحلول التقنية والتجارية.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity 2 -->
+                <div class="activity-card fade-in" style="animation-delay: 0.4s;">
+                    <div class="mb-4">
+                        <div class="detail-label mb-2">النشاط</div>
+                        <div class="text-base font-semibold text-gray-900">التجارة الإلكترونية</div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="detail-label mb-2">رقم النشاط</div>
+                        <div class="text-base font-semibold text-gray-900">479100</div>
+                    </div>
+                    <div>
+                        <div class="detail-label mb-2">الوصف</div>
+                        <div class="text-sm text-gray-700 leading-relaxed">
+                            إدارة وتشغيل الأنشطة التجارية الإلكترونية.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Information Section -->
+        <section class="fade-in mb-8" style="animation-delay: 0.45s;">
+            <h2 class="section-title">بيانات التواصل</h2>
+
+            <div class="bg-white rounded-2xl p-6 sm:p-8 card-shadow card-hover">
+                <div class="space-y-6">
+                    <div class="detail-row">
+                        <div class="detail-label">رقم الهاتف</div>
+                        <div class="detail-value" dir="ltr">0501234567</div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-label">البريد الإلكتروني</div>
+                        <div class="detail-value" dir="ltr">info@wethbat-asil.sa</div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-label">الموقع الإلكتروني</div>
+                        <div class="detail-value" dir="ltr">www.wethbat-asil.sa</div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-label">العنوان</div>
+                        <div class="detail-value">المدينة المنورة - حي المصانع</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Managers Section -->
+        <section class="fade-in mb-8" style="animation-delay: 0.5s;">
+            <h2 class="section-title">قائمة المديرين</h2>
+
+            <div class="bg-white rounded-2xl p-6 sm:p-8 card-shadow card-hover">
+                <div class="space-y-6">
+                    <div class="detail-row">
+                        <div class="detail-label">الاسم</div>
+                        <div class="detail-value">خلود محمد بن خيث عبدالله</div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-label">الجنسية</div>
+                        <div class="detail-value">سعودي</div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-label">الصفة</div>
+                        <div class="detail-value">المدير المسؤول</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- QR Verification Section -->
+        <section class="fade-in mb-12" style="animation-delay: 0.55s;">
+            <h2 class="section-title">رمز التحقق التجاري</h2>
+
+            <div class="bg-white rounded-2xl p-8 sm:p-12 card-shadow text-center">
+                <!-- QR Placeholder -->
+                <div class="qr-placeholder mb-8">
+                    📱
+                </div>
+
+                <!-- Title and Description -->
+                <h3 class="text-lg font-bold text-gray-900 mb-3">رمز التحقق التجاري</h3>
+                <p class="text-gray-600 text-sm mb-8 max-w-md mx-auto leading-relaxed">
+                    يمكنك من خلال رمز QR التحقق المباشر من بيانات السجل التجاري والأنشطة المرتبطة به.
+                </p>
+
+                <!-- Verification Tags -->
+                <div class="flex flex-wrap justify-center gap-3">
+                    <span class="verification-tag">رخصة البلدية</span>
+                    <span class="verification-tag">برنامج نطاقات</span>
+                    <span class="verification-tag">الغرفة التجارية</span>
+                    <span class="verification-tag">السجل التجاري</span>
+                    <span class="verification-tag">شهادة السعودة</span>
+                    <span class="verification-tag">شهادة الزكاة</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white mt-16 py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Footer Links -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-8 mb-8 pb-8 border-b border-gray-700">
+                <div>
+                    <a href="#" class="text-gray-300 hover:text-white text-sm transition">سياسة الخصوصية</a>
+                </div>
+                <div>
+                    <a href="#" class="text-gray-300 hover:text-white text-sm transition">الشروط والأحكام</a>
+                </div>
+                <div>
+                    <a href="#" class="text-gray-300 hover:text-white text-sm transition">الدعم الفني</a>
+                </div>
+                <div>
+                    <a href="#" class="text-gray-300 hover:text-white text-sm transition">تواصل معنا</a>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="text-center">
+                <p class="text-gray-400 text-sm">جميع الحقوق محفوظة © وزارة التجارة</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        
+        hamburger.addEventListener('click', function() {
+            this.classList.toggle('active');
+        });
+
+        // Close menu when clicking elsewhere
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('.hamburger') && hamburger.classList.contains('active')) {
+                hamburger.classList.remove('active');
+            }
+        });
+
+        // Stagger animation for fade-in elements
+        window.addEventListener('load', function() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach((el, index) => {
+                el.style.animation = `fadeIn 0.6s ease-out ${index * 0.1}s forwards`;
+                el.style.opacity = '0';
+            });
+        });
+
+        // Print functionality
+        window.printPage = function() {
+            window.print();
+        };
+
+        // Smooth scroll for links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
